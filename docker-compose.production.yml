@@ -1,0 +1,45 @@
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    restart: always
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    image: ${DOCKER_USERNAME}/kittygram_backend:latest
+    env_file: .env
+    restart: always
+    depends_on:
+      - db
+    volumes:
+      - static:/backend_static
+      - media:/app/media
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             mkdir -p /backend_static/static &&
+             cp -r /app/collected_static/. /backend_static/static/ &&
+             gunicorn --bind 0.0.0.0:8000 kittygram_backend.wsgi"
+
+  frontend:
+    image: ${DOCKER_USERNAME}/kittygram_frontend:latest
+    volumes:
+      - static:/static
+    command: cp -r /app/build/. /static/
+
+  gateway:
+    image: ${DOCKER_USERNAME}/kittygram_gateway:latest
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - 9000:80
+    volumes:
+      - static:/staticfiles
+      - media:/media
