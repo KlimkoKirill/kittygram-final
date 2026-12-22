@@ -1,4 +1,4 @@
-# Kittygram
+# Kittygram репозиторий (практика 2 вроде)
 
 Kittygram — приложение для публикации фотографий котиков с их именами, цветами и достижениями.
 Проект упакован в Docker-контейнеры, а тестирование, сборка образов и уведомления настроены через GitHub Actions.
@@ -44,15 +44,15 @@ kittygram_final
 cp .env.example .env
 ```
 
-| Переменная | Назначение |
-|---|---|
-| POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD | Доступ к PostgreSQL |
-| DB_HOST, DB_PORT | Адрес БД (в compose — `db`, `5432`) |
-| SECRET_KEY | Секретный ключ Django |
-| DEBUG | `True` только для разработки |
-| ALLOWED_HOSTS | Разрешённые хосты через запятую |
-| TIME_ZONE | Часовой пояс, например `Europe/Helsinki` |
-| DOCKER_USERNAME | Логин на Docker Hub (для production-compose) |
+| Переменная                          | Назначение                                          |
+| --------------------------------------------- | ------------------------------------------------------------- |
+| POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD | Доступ к PostgreSQL                                    |
+| DB_HOST, DB_PORT                              | Адрес БД (в compose —`db`, `5432`)               |
+| SECRET_KEY                                    | Секретный ключ Django                            |
+| DEBUG                                         | `True` только для разработки             |
+| ALLOWED_HOSTS                                 | Разрешённые хосты через запятую   |
+| TIME_ZONE                                     | Часовой пояс, например `Europe/Helsinki` |
+| DOCKER_USERNAME                               | Логин на Docker Hub (для production-compose)        |
 
 ## Запуск локально
 
@@ -100,4 +100,4 @@ Workflow `.github/workflows/main.yml`:
 
 ## Автор
 
-Укажите здесь своё имя и ссылку на репозиторий.
+Климушин Кирилл (БСБО-53-24)
